@@ -101,6 +101,7 @@ export default function ApiReferencePage() {
             <div className="heading-sm" style={{ marginBottom: 16 }}>
               Request body
             </div>
+            <div className="table-scroll">
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
               <thead>
                 <tr style={{ textAlign: "left" }}>
@@ -145,6 +146,7 @@ export default function ApiReferencePage() {
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
 
           <div className="card stack-sm">
