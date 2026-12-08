@@ -99,7 +99,8 @@ export default function StudioPage() {
             </div>
             <div className="stack-md">
               <pre className="code-block" style={{ margin: 0 }}>
-{`curl -X POST https://nepali-tts-5a74.zai-ai.site/api/tts \\
+{`# replace your-app with your Vercel deployment domain
+curl -X POST https://your-app.vercel.app/api/tts \\
   -H "content-type: application/json" \\
   -d '{"text":"नमस्ते दोस्त!","language":"ne"}' \\
   --output hello.mp3`}

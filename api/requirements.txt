@@ -1,0 +1,5 @@
+# Dependencies for the /api/tts Python serverless function.
+# Vercel installs these when building the functions in api/.
+edge-tts==7.4.2
+gTTS>=2.5,<3
+fastapi>=0.115,<1

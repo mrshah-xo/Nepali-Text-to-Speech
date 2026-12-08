@@ -242,8 +242,8 @@ export function StudioClient({ languages }: { languages: Language[] }) {
             <span className="code-inline">x-engine-used</span> tells you which one spoke.
           </p>
           <p className="body-loose" style={{ color: "var(--disabled-ink)" }}>
-            The robotic espeak engine is retired from Nepali — it survives only as an explicit
-            offline option for Bengali.
+            Robotic formant engines are retired completely — every voice in this
+            studio is a natural neural or Google voice.
           </p>
         </div>
       </div>

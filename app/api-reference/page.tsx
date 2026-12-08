@@ -3,17 +3,19 @@ import Link from "next/link";
 export const metadata = { title: "API Reference — NepalVoice" };
 
 const CODE_BLOCKS: Record<string, string> = {
-  curl: `curl -X POST https://nepali-tts-5a74.zai-ai.site/api/tts \\
+  curl: `# replace your-app with your Vercel deployment domain
+curl -X POST https://your-app.vercel.app/api/tts \\
   -H "content-type: application/json" \\
   -d '{"text":"नमस्ते, तपाईंलाई कस्तो छ?","language":"ne","voiceId":"ne-sagar"}' \\
   --output speech.mp3
 
 # response headers tell you what spoke:
 #   x-voice-id:      ne-sagar
-#   x-engine-used:   edge        (edge | gtts | espeak)
+#   x-engine-used:   edge        (edge | gtts)
 #   x-fallback-from: gtts        (present only if a fallback served the audio)`,
   js: `// JavaScript / TypeScript — works in Node 18+, browsers, and edge runtimes
-const res = await fetch("https://nepali-tts-5a74.zai-ai.site/api/tts", {
+// (replace your-app with your Vercel deployment domain)
+const res = await fetch("https://your-app.vercel.app/api/tts", {
   method: "POST",
   headers: { "content-type": "application/json" },
   body: JSON.stringify({
@@ -30,12 +32,12 @@ if (!res.ok) {
 
 const engine = res.headers.get("x-engine-used"); // transparency
 const audio = Buffer.from(await res.arrayBuffer());
-// audio is audio/mpeg (neural/Google) or audio/wav (offline voice)`,
-  py: `# Python
+// audio is audio/mpeg (neural or Google voice)`,
+  py: `# Python (replace your-app with your Vercel deployment domain)
 import requests
 
 res = requests.post(
-    "https://nepali-tts-5a74.zai-ai.site/api/tts",
+    "https://your-app.vercel.app/api/tts",
     json={
         "text": "नमस्ते, तपाईंलाई कस्तो छ?",
         "language": "ne",
@@ -151,11 +153,10 @@ export default function ApiReferencePage() {
             </div>
             <p className="body-loose" style={{ margin: 0 }}>
               <span className="code-inline">content-type</span>{" "}
-              <span className="mono">audio/mpeg</span> or{" "}
-              <span className="mono">audio/wav</span> ·{" "}
+              <span className="mono">audio/mpeg</span> ·{" "}
               <span className="code-inline">x-voice-id</span> ·{" "}
-              <span className="code-inline">x-engine-used</span> (edge | gtts |
-              espeak) · <span className="code-inline">x-fallback-from</span>{" "}
+              <span className="code-inline">x-engine-used</span> (edge | gtts)
+              · <span className="code-inline">x-fallback-from</span>{" "}
               (only when your requested engine failed and a fallback answered).
               Errors return JSON with <span className="code-inline">error</span>{" "}
               and <span className="code-inline">detail</span>.
@@ -170,12 +171,15 @@ export default function ApiReferencePage() {
               <div className="label" style={{ fontWeight: 700 }}>
                 GET /api/languages
               </div>
-              <pre className="code-block">{`curl https://nepali-tts-5a74.zai-ai.site/api/languages
+              <pre className="code-block">{`curl https://your-app.vercel.app/api/languages
 
 # → { "languages": [ { "code": "ne", "voices": [
 #       { "id": "ne-sagar",  "engine": "edge",  "default": true },
 #       { "id": "ne-hemkala","engine": "edge" },
-#       { "id": "ne-google", "engine": "gtts" } ] }, ... ] }`}</pre>
+#       { "id": "ne-google", "engine": "gtts" } ] }, ... ] }
+
+# quick listen — paste this straight into a browser:
+# https://your-app.vercel.app/api/tts?text=नमस्ते&language=ne`}</pre>
             </div>
           </div>
         </div>
@@ -216,7 +220,6 @@ export default function ApiReferencePage() {
                   ["bn-nabanita", "Nabanita — female, Microsoft neural", "default"],
                   ["bn-bashkar", "Bashkar — male, Microsoft neural", ""],
                   ["bn-google", "Google Bengali", ""],
-                  ["bn-classic", "espeak offline fallback — robotic", ""],
                 ],
               },
             ].map((g) => (
@@ -306,7 +309,6 @@ export default function ApiReferencePage() {
               </div>
               <pre className="code-block" style={{ margin: 0 }}>
 {`# server-side (NepalVoice backend)
-PYTHON_BIN=python3        # optional override
 # none required: edge-tts + gTTS need no keys
 
 # your own project, if you add ElevenLabs

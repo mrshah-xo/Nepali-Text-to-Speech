@@ -7,6 +7,14 @@ out/
 
 # deployment stage
 .zcode-site/
+.zcode-site.json
+
+# vercel cli state
+.vercel/
+
+# python
+__pycache__/
+*.pyc
 
 # runtime data
 data/

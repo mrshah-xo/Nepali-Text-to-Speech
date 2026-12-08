@@ -1,0 +1,5 @@
+# Root copy of api/requirements.txt — some Vercel Python setups look here.
+# Keep in sync with api/requirements.txt.
+edge-tts==7.4.2
+gTTS>=2.5,<3
+fastapi>=0.115,<1

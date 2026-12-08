@@ -1,15 +1,15 @@
-// Voice catalog shared by the API and the UI.
-// Smooth neural voices are the default everywhere; the robotic espeak
-// engine is exposed only as an explicit offline option for Bengali and
-// used as an automatic last-resort fallback — never as a Nepali default.
+// Voice catalog shared by the UI and served for the API at /api/languages.
+// Every voice is a natural neural (Microsoft edge-tts) or Google (gTTS)
+// voice — the robotic espeak engine is fully retired, so nothing here can
+// sound mechanical. The API implementation (api/tts.py) mirrors this list.
 
-export type Engine = "edge" | "gtts" | "espeak";
+export type Engine = "edge" | "gtts";
 
 export interface Voice {
   id: string;
   label: string;
   engine: Engine;
-  /** edge voice name, gTTS language code, or espeak voice */
+  /** edge voice name or gTTS language code */
   voice: string;
   detail: string;
   default?: boolean;
@@ -136,13 +136,6 @@ export const LANGUAGES: Language[] = [
         engine: "gtts",
         voice: "bn",
         detail: "Female · Google voice",
-      },
-      {
-        id: "bn-classic",
-        label: "Classic (offline)",
-        engine: "espeak",
-        voice: "bn",
-        detail: "Offline fallback · robotic · works without internet",
       },
     ],
   },
