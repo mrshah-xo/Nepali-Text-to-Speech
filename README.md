@@ -4,8 +4,6 @@ Developer-first Nepali TTS platform. Natural neural voices by default,
 open REST API, real-time audio visualizers. **No quotas, no registration
 during the testing phase.**
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmrshah-xo%2FNepali-Text-to-Speech)
-
 ## Stack
 
 - Next.js 16 (App Router) + React 19 — studio, visualizers, developer docs
@@ -53,19 +51,6 @@ serves the interface without `/api/tts`. To run the whole thing locally
 npm i -g vercel
 vercel dev           # runs Next.js + the Python function together
 ```
-
-## Deploy (Vercel)
-
-1. Import `mrshah-xo/Nepali-Text-to-Speech` at [vercel.com/new](https://vercel.com/new) and hit **Deploy** — zero environment variables needed.
-2. Every push to `main` redeploys automatically.
-
-How it works on Vercel:
-
-- The Next.js app builds zero-config; Python 3.12 is pinned in `.python-version`.
-- `api/tts.py` becomes the `/api/tts` serverless function; its dependencies
-  come from `api/requirements.txt` (edge-tts 7.4.2 + gTTS + FastAPI — no keys).
-- Functions may run up to 300 s (Fluid compute default), ample for the
-  5,000-character request limit.
 
 ## Design
 
