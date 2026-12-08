@@ -5,8 +5,6 @@ import { usePathname } from "next/navigation";
 
 const NAV = [
   { href: "/", label: "Studio" },
-  { href: "/wave", label: "Pulse Wave" },
-  { href: "/orb", label: "ORB Pulse" },
   { href: "/api-reference", label: "API Reference" },
 ];
 

@@ -23,7 +23,7 @@ export default function StudioPage() {
             sign-up, no quota, no API key needed. Then take the same open REST
             API into your own project.
           </p>
-          <div className="viz-controls" style={{ marginTop: 32 }}>
+          <div className="cta-row" style={{ marginTop: 32 }}>
             <a className="btn btn-primary btn-lg" href="#studio">
               Open the studio
             </a>

@@ -14,7 +14,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "NepalVoice — Nepali text-to-speech for developers",
   description:
-    "Natural Nepali text-to-speech with neural voices, a REST API, and real-time audio visualizers. No registration, no quotas — just convert.",
+    "Natural Nepali text-to-speech with neural voices and an open REST API. No registration, no quotas — just convert.",
 };
 
 export default function RootLayout({

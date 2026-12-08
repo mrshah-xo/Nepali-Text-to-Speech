@@ -303,7 +303,7 @@ ELEVENLABS_VOICE_ID=VR6AewLTigWG4xSOukaG`}
               project today.
             </p>
           </div>
-          <div className="viz-controls">
+          <div className="cta-row">
             <Link className="btn btn-inverse" href="/">
               Open the studio
             </Link>

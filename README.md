@@ -1,12 +1,11 @@
 # NepalVoice — Nepali Text-to-Speech
 
 Developer-first Nepali TTS platform. Natural neural voices by default,
-open REST API, real-time audio visualizers. **No quotas, no registration
-during the testing phase.**
+open REST API. **No quotas, no registration during the testing phase.**
 
 ## Stack
 
-- Next.js 16 (App Router) + React 19 — studio, visualizers, developer docs
+- Next.js 16 (App Router) + React 19 — studio and developer docs
 - `POST /api/tts` runs as a **Python serverless function** (`api/tts.py`, FastAPI) with two keyless engines:
   - **edge-tts** — Microsoft neural voices (`ne-NP-SagarNeural`, `ne-NP-HemkalaNeural`, …) — the default, natural
   - **gTTS** — Google voices (the engine behind the Sukuna robot's smooth Nepali) — automatic fallback
@@ -18,8 +17,6 @@ during the testing phase.**
 | Route | Purpose |
 | --- | --- |
 | `/` | Studio — pick language + voice, generate, play, download |
-| `/wave` | Pulse Wave — mic/playback reactive oscilloscope |
-| `/orb` | ORB Pulse — mic/playback reactive pulsing orb |
 | `/api-reference` | Developer docs + API key guide |
 
 ## API
