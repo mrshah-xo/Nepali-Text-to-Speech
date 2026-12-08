@@ -1,64 +1,21 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
+import {
+  LanguagesBlock,
+  TtsCurlBlock,
+  TtsJsBlock,
+  TtsPythonBlock,
+} from "@/components/ApiExamples";
 
 export const metadata = { title: "API Reference — NepalVoice" };
 
-const CODE_BLOCKS: Record<string, string> = {
-  curl: `# replace your-app with your Vercel deployment domain
-curl -X POST https://your-app.vercel.app/api/tts \\
-  -H "content-type: application/json" \\
-  -d '{"text":"नमस्ते, तपाईंलाई कस्तो छ?","language":"ne","voiceId":"ne-sagar"}' \\
-  --output speech.mp3
-
-# response headers tell you what spoke:
-#   x-voice-id:      ne-sagar
-#   x-engine-used:   edge        (edge | gtts)
-#   x-fallback-from: gtts        (present only if a fallback served the audio)`,
-  js: `// JavaScript / TypeScript — works in Node 18+, browsers, and edge runtimes
-// (replace your-app with your Vercel deployment domain)
-const res = await fetch("https://your-app.vercel.app/api/tts", {
-  method: "POST",
-  headers: { "content-type": "application/json" },
-  body: JSON.stringify({
-    text: "नमस्ते, तपाईंलाई कस्तो छ?",
-    language: "ne",          // ne | hi | en | bn
-    voiceId: "ne-sagar",     // optional — defaults to the best voice
-  }),
-});
-
-if (!res.ok) {
-  const { error, detail } = await res.json();
-  throw new Error(\`\${error}\${detail ? ": " + detail : ""}\`);
-}
-
-const engine = res.headers.get("x-engine-used"); // transparency
-const audio = Buffer.from(await res.arrayBuffer());
-// audio is audio/mpeg (neural or Google voice)`,
-  py: `# Python (replace your-app with your Vercel deployment domain)
-import requests
-
-res = requests.post(
-    "https://your-app.vercel.app/api/tts",
-    json={
-        "text": "नमस्ते, तपाईंलाई कस्तो छ?",
-        "language": "ne",
-        "voiceId": "ne-sagar",
-    },
-    timeout=120,
-)
-res.raise_for_status()
-
-print("engine:", res.headers.get("x-engine-used"))
-with open("speech.mp3", "wb") as f:
-    f.write(res.content)`,
-};
-
-function CodeCard({ id, title }: { id: keyof typeof CODE_BLOCKS; title: string }) {
+function CodeCard({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="stack-sm">
       <div className="label" style={{ fontWeight: 700 }}>
         {title}
       </div>
-      <pre className="code-block">{CODE_BLOCKS[id]}</pre>
+      {children}
     </div>
   );
 }
@@ -166,22 +123,20 @@ export default function ApiReferencePage() {
           </div>
 
           <div className="grid-2">
-            <CodeCard id="curl" title="cURL" />
-            <CodeCard id="js" title="JavaScript / TypeScript" />
-            <CodeCard id="py" title="Python" />
+            <CodeCard title="cURL">
+              <TtsCurlBlock />
+            </CodeCard>
+            <CodeCard title="JavaScript / TypeScript">
+              <TtsJsBlock />
+            </CodeCard>
+            <CodeCard title="Python">
+              <TtsPythonBlock />
+            </CodeCard>
             <div className="stack-sm">
               <div className="label" style={{ fontWeight: 700 }}>
                 GET /api/languages
               </div>
-              <pre className="code-block">{`curl https://your-app.vercel.app/api/languages
-
-# → { "languages": [ { "code": "ne", "voices": [
-#       { "id": "ne-sagar",  "engine": "edge",  "default": true },
-#       { "id": "ne-hemkala","engine": "edge" },
-#       { "id": "ne-google", "engine": "gtts" } ] }, ... ] }
-
-# quick listen — paste this straight into a browser:
-# https://your-app.vercel.app/api/tts?text=नमस्ते&language=ne`}</pre>
+              <LanguagesBlock />
             </div>
           </div>
         </div>

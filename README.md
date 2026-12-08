@@ -25,7 +25,7 @@ during the testing phase.**
 ## API
 
 ```bash
-curl -X POST https://your-app.vercel.app/api/tts \
+curl -X POST https://nepali-tts-dev.vercel.app/api/tts \
   -H "content-type: application/json" \
   -d '{"text":"नमस्ते दोस्त!","language":"ne"}' \
   --output hello.mp3

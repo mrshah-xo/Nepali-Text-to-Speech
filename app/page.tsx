@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { StudioClient } from "@/components/studio/StudioClient";
+import { HomeCurlBlock } from "@/components/ApiExamples";
 import { LANGUAGES } from "@/lib/voices";
 
 export const dynamic = "force-static";
@@ -98,13 +99,7 @@ export default function StudioPage() {
               </p>
             </div>
             <div className="stack-md">
-              <pre className="code-block" style={{ margin: 0 }}>
-{`# replace your-app with your Vercel deployment domain
-curl -X POST https://your-app.vercel.app/api/tts \\
-  -H "content-type: application/json" \\
-  -d '{"text":"नमस्ते दोस्त!","language":"ne"}' \\
-  --output hello.mp3`}
-              </pre>
+              <HomeCurlBlock />
               <div>
                 <Link className="btn btn-inverse" href="/api-reference">
                   Get the API keys guide
